@@ -53,7 +53,7 @@ Console.WriteLine($"Customer {id} added successfully");
 
 ### Change Database Vendor
 
-As mentioned above the code is pretty database agnostic. You might need to change the SQL for returning the seeded identity depending on which vendor you use (I might get round to fixing that so no changes are necessary). Just make sure you pass the appropriate ```IDbConnection``` into the constructor when you instantiate the ```UnitOfWork``` object.
+As mentioned above the code is pretty database agnostic. You might need to change the SQL for returning the seeded identity depending on which vendor you use (I might get round to fixing that so no changes are necessary). Just make sure you pass the appropriate ```IDbConnection``` into the constructor when you instantiate the ```UnitOfWork``` object:
 
 ```csharp
 public UnitOfWork(IDbConnection connection)
