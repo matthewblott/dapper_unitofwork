@@ -1,5 +1,8 @@
 namespace dapper_unitofwork.Entities
 {
+  using System.ComponentModel.DataAnnotations.Schema;
+
+  [Table("OrderDetails")]
   public class OrderDetail
   {
     public Order Order { get; set; }

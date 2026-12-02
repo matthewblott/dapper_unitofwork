@@ -2,6 +2,8 @@
 
 namespace dapper_unitofwork
 {
+  using System.Threading;
+  using System.Threading.Tasks;
   using Repositories.Interfaces;
 
   public interface IUnitOfWork : IDisposable
@@ -17,5 +19,12 @@ namespace dapper_unitofwork
     ITerritoryRepository TerritoryRepository { get; }
     
     void Commit();
+    void Rollback();
+  }
+
+  public interface IAsyncUnitOfWork : IUnitOfWork, IAsyncDisposable
+  {
+    Task CommitAsync(CancellationToken cancellationToken = default);
+    Task RollbackAsync(CancellationToken cancellationToken = default);
   }
 }

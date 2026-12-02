@@ -1,7 +1,10 @@
 namespace dapper_unitofwork.Entities
 {
+  using System.ComponentModel.DataAnnotations;
+  using System.ComponentModel.DataAnnotations.Schema;
   using System.Collections.Generic;
 
+  [Table("Suppliers")]
   public class Supplier
   {
     public Supplier()
@@ -9,6 +12,8 @@ namespace dapper_unitofwork.Entities
       Products = new HashSet<Product>();
     }
 
+    [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public int SupplierId { get; set; }
     public string CompanyName { get; set; }
     public string ContactName { get; set; }

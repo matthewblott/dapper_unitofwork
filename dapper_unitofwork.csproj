@@ -6,6 +6,8 @@
   <ItemGroup>
     <PackageReference Include="Dapper" Version="2.1.100" />
     <PackageReference Include="Dapper.Extensions.SQLite" Version="5.6.0" />
-    <PackageReference Include="Humanizer" Version="3.0.10" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="tests/**/*.cs" />
   </ItemGroup>
 </Project>

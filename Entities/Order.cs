@@ -1,8 +1,11 @@
 namespace dapper_unitofwork.Entities
 {
   using System;
+  using System.ComponentModel.DataAnnotations;
+  using System.ComponentModel.DataAnnotations.Schema;
   using System.Collections.Generic;
   
+  [Table("Orders")]
   public class Order
   {
     public ICollection<OrderDetail> OrderDetails { get; private set; }
@@ -16,6 +19,8 @@ namespace dapper_unitofwork.Entities
       OrderDetails = new HashSet<OrderDetail>();
     }
 
+    [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public int OrderId { get; set; }
     public string CustomerId { get; set; }
     public int? EmployeeId { get; set; }

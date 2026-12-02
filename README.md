@@ -2,10 +2,12 @@
 
 Boilerplate for unit of work pattern. No configuration or database setup required. It uses a Sqlite database in the project file so the examples run smoothly.
  
-The code is 100 percent database agnostic with one tiny exception. The snippet of SQL found in the ```CreateInsertSql``` method used for returning the created Id for identity fields is specific to SQLite:
+Repository table and key mappings are explicit on the entity types. The default SQL dialect quotes identifiers and uses SQLite-specific SQL to return generated IDs:
 ```
 select last_insert_rowid();
 ```
+
+Pass an `ISqlDialect` to `UnitOfWork` when using a different database provider. A dialect supplies identifier quoting, select-column handling, and generated-ID SQL.
 
 ### Getting Started
 
@@ -53,13 +55,6 @@ Console.WriteLine($"Customer {id} added successfully");
 
 ### Change Database Vendor
 
-As mentioned above the code is pretty database agnostic. You might need to change the SQL for returning the seeded identity depending on which vendor you use (I might get round to fixing that so no changes are necessary). Just make sure you pass the appropriate ```IDbConnection``` into the constructor when you instantiate the ```UnitOfWork``` object:
+Pass the appropriate `IDbConnection` when constructing a `UnitOfWork`. The unit of work takes ownership of that connection, opens it if needed, and rolls back an outstanding transaction when disposed. After `Commit` or `Rollback`, a new transaction is created lazily when the next repository operation runs. Repositories already obtained from the unit of work resolve that current transaction, but the unit of work is not thread-safe and should not be used concurrently.
 
-```csharp
-public UnitOfWork(IDbConnection connection)
-{
-  _connection = connection;
-  _connection.Open();
-  _transaction = _connection.BeginTransaction();
-}
-```
+The synchronous repository API remains available. Async repository methods accept a `CancellationToken`, and `UnitOfWork.CreateAsync(DbConnection)` plus `CommitAsync`, `RollbackAsync`, and `DisposeAsync` provide asynchronous lifecycle methods when supported by the connection provider. Async APIs do not guarantee nonblocking I/O; check the behavior of the selected provider, especially for SQLite.

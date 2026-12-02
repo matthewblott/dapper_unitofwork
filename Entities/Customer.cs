@@ -1,12 +1,17 @@
 namespace dapper_unitofwork.Entities
 {
+  using System.ComponentModel.DataAnnotations;
+  using System.ComponentModel.DataAnnotations.Schema;
   using System.Collections.Generic;
 
+  [Table("Customers")]
   public class Customer
   {
     public ICollection<Order> Orders { get; private set; }
     public Customer() => Orders = new HashSet<Order>();
 
+    [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.None)]
     public string CustomerId { get; set; }
     public string CompanyName { get; set; }
     public string ContactName { get; set; }
