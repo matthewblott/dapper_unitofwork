@@ -84,21 +84,17 @@
         return;
       }
     
-      if (disposing)
-      {
-        if (_transaction != null)
-        {
-          _transaction.Dispose();
-          _transaction = null;
-        }
-        if (_connection != null)
-        {
-          _connection.Dispose();
-          _connection = null;
-        }
-      }
       _disposed = true;
+      
+      if(!disposing)
+      {
+        return;
+      }
 
+      _transaction?.Dispose();
+      _transaction = null;
+      _connection?.Dispose();
+      _connection = null;
     }
 
     ~UnitOfWork()
