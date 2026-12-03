@@ -1,10 +1,11 @@
-﻿using System;
-
 namespace dapper_unitofwork
 {
+  using System;
+  using System.Threading;
+  using System.Threading.Tasks;
   using Repositories.Interfaces;
 
-  public interface IUnitOfWork : IDisposable
+  public interface IUnitOfWork : IDisposable, IAsyncDisposable
   {
     ICategoryRepository CategoryRepository { get; }
     ICustomerRepository CustomerRepository { get; }
@@ -17,5 +18,6 @@ namespace dapper_unitofwork
     ITerritoryRepository TerritoryRepository { get; }
     
     void Commit();
+    Task CommitAsync(CancellationToken cancellationToken = default);
   }
 }

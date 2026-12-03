@@ -1,4 +1,4 @@
-﻿namespace dapper_unitofwork.Repositories.Implementations
+namespace dapper_unitofwork.Repositories.Implementations
 {
   using System;
   using System.Collections.Generic;
@@ -6,6 +6,7 @@
   using System.Linq;
   using System.Reflection;
   using System.Text;
+  using System.Threading.Tasks;
   using Dapper;
   using Humanizer;
   using Interfaces;
@@ -26,11 +27,17 @@
 
     protected RepositoryBase(IDbTransaction transaction) => Transaction = transaction;
 
-    public IEnumerable<T> All() => Connection.Query<T>($"select * from {TableName} ");
+    public IEnumerable<T> All() => Connection.Query<T>($"select * from {TableName} ", transaction: Transaction);
+
+    public Task<IEnumerable<T>> AllAsync() => Connection.QueryAsync<T>($"select * from {TableName} ", transaction: Transaction);
 
     public T Find(object id) 
       => Connection.Query<T>($"select * from {TableName} where {IdFieldName} = @id", 
         new { id }, Transaction).FirstOrDefault();
+
+    public Task<T> FindAsync(object id) 
+      => Connection.QueryFirstOrDefaultAsync<T>($"select * from {TableName} where {IdFieldName} = @id", 
+        new { id }, Transaction);
 
     public object Add(T entity)
     {
@@ -38,6 +45,17 @@
       var parameters = GetParams(GetProperties(), entity);
       var sql = CreateInsertSql(GetProperties(HasIdentityField));
       var rowId = Connection.QuerySingle<int>(sql, parameters, Transaction);
+      
+      // To avoid confusion the Id field's value is returned for non identity fields
+      return HasIdentityField ? rowId : GetIdFieldValue(entity);
+    }
+
+    public async Task<object> AddAsync(T entity)
+    {
+      // Include Id field if it isn't an auto generated field
+      var parameters = GetParams(GetProperties(), entity);
+      var sql = CreateInsertSql(GetProperties(HasIdentityField));
+      var rowId = await Connection.QuerySingleAsync<int>(sql, parameters, Transaction);
       
       // To avoid confusion the Id field's value is returned for non identity fields
       return HasIdentityField ? rowId : GetIdFieldValue(entity);
@@ -52,11 +70,25 @@
       parameters.Add("@id", value);
       
       Connection.Execute(sql, parameters, Transaction);
+    }
+
+    public Task UpdateAsync(T entity)
+    {
+      var sql = CreateUpdateSql();
+      var value = GetProperties().Single(p => p.Name == IdFieldName).GetValue(entity);
+      var parameters = GetParams(GetProperties(true), entity);
+
+      parameters.Add("@id", value);
       
+      return Connection.ExecuteAsync(sql, parameters, Transaction);
     }
 
     public void Remove(object id) =>
       Connection.Execute($"delete from {TableName} where {IdFieldName} = @id ",
+        new { id }, Transaction);
+
+    public Task RemoveAsync(object id) =>
+      Connection.ExecuteAsync($"delete from {TableName} where {IdFieldName} = @id ",
         new { id }, Transaction);
 
     private static IEnumerable<PropertyInfo> GetProperties(bool excludeIdField = false)
@@ -77,7 +109,6 @@
       var properties = q.ToList();
 
       return excludeIdField ? properties.Where(p => p.Name != $"{TypeName}Id") : properties;
-      
     }
 
     private static DynamicParameters GetParams(IEnumerable<PropertyInfo> properties, object entity)
@@ -91,11 +122,9 @@
         var parameterValue = value;
         
         parameters.Add(parameterName, parameterValue);
-
       }
 
       return parameters;
-
     }
 
     private static string CreateInsertSql(IEnumerable<PropertyInfo> properties)
@@ -129,7 +158,5 @@
       
       return sql;
     }
-
   }
-  
 }
