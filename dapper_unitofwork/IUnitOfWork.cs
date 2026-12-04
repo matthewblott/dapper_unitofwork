@@ -12,7 +12,7 @@ namespace dapper_unitofwork
     IOrderRepository OrderRepository { get; }
     IProductRepository ProductRepository { get; }
     IRegionRepository RegionRepository { get; }
-    // IShipperRepository ShipperRepository { get; }
+    IShipperRepository ShipperRepository { get; }
     ISupplierRepository SupplierRepository { get; }
     ITerritoryRepository TerritoryRepository { get; }
     

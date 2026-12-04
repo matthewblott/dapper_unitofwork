@@ -1,6 +1,8 @@
 namespace dapper_unitofwork.Repositories.Interfaces;
 
+using System;
 using System.Collections.Generic;
+using System.Data;
 
 public interface IRepositoryBase<T> where T : class
 {
@@ -9,4 +11,5 @@ public interface IRepositoryBase<T> where T : class
   object Add(T entity);
   void Update(T entity);
   void Remove(object id);
+  IEnumerable<TResult> Query<TResult>(string sql, Func<IDataRecord, TResult> map, Action<IDbCommand>? bind = null);
 }

@@ -15,7 +15,7 @@
     private IOrderRepository _orderRepository;
     private IProductRepository _productRepository;
     private IRegionRepository _regionRepository;
-    // private IShipperRepository _shipperRepository;
+    private IShipperRepository _shipperRepository;
     private ISupplierRepository _supplierRepository;
     private ITerritoryRepository _territoryRepository;
     
@@ -34,7 +34,7 @@
     public IOrderRepository OrderRepository => _orderRepository ??= new OrderRepository(_transaction);
     public IProductRepository ProductRepository => _productRepository ??= new ProductRepository(_transaction);
     public IRegionRepository RegionRepository => _regionRepository ??= new RegionRepository(_transaction);
-    // public IShipperRepository ShipperRepository => _shipperRepository ??= new ShipperRepository(_transaction);
+    public IShipperRepository ShipperRepository => _shipperRepository ??= new ShipperRepository(_transaction);
     public ISupplierRepository SupplierRepository => _supplierRepository ??= new SupplierRepository(_transaction);
     public ITerritoryRepository TerritoryRepository => _territoryRepository ??= new TerritoryRepository(_transaction);
     
@@ -66,7 +66,7 @@
       _orderRepository = null;
       _productRepository = null;
       _regionRepository = null;
-      // _shipperRepository = null;
+      _shipperRepository = null;
       _supplierRepository = null;
     }
 

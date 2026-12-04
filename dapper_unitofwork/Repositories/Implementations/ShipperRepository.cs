@@ -4,7 +4,7 @@ using System.Data;
 using Entities;
 using Interfaces;
 
-// public class ShipperRepository(IDbTransaction transaction) :
-//   RepositoryBase<Shipper>(transaction), IShipperRepository
-// {
-// }
+public class ShipperRepository(IDbTransaction transaction) :
+  RepositoryBase<Shipper>(transaction), IShipperRepository
+{
+}

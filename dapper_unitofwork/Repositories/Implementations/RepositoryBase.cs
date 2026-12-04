@@ -69,6 +69,18 @@ public abstract class RepositoryBase<T>(IDbTransaction transaction) where T : cl
     cmd.AddParam("@id", id);
     cmd.ExecuteNonQuery();
   }
+
+  public IEnumerable<TResult> Query<TResult>(
+    string sql, Func<IDataRecord, TResult> map, Action<IDbCommand>? bind = null)
+  {
+    using var cmd = Cmd(sql);
+    bind?.Invoke(cmd);
+    using var r = cmd.ExecuteReader();
+    var list = new List<TResult>();
+    while (r.Read()) list.Add(map(r));
+    return list;
+  }
+
 }
 
 internal static class DbCommandExtensions
