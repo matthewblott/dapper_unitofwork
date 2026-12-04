@@ -39,8 +39,7 @@ public sealed class EntityGenerator : IIncrementalGenerator
     var idName = name + "Id";
 
     var props = type.GetMembers().OfType<IPropertySymbol>()
-      .Where(p => p.DeclaredAccessibility == Accessibility.Public
-                  && !p.IsStatic && !p.IsReadOnly && !p.IsWriteOnly)
+      .Where(IsMapped)
       .ToList();
 
     var id = props.FirstOrDefault(p => p.Name == idName);
@@ -122,4 +121,29 @@ public sealed class EntityGenerator : IIncrementalGenerator
       };
     return nullable ? $"r.IsDBNull({i}) ? null : {expr}" : expr;
   }
+
+  private static bool IsMapped(IPropertySymbol p)
+  {
+    if (p.DeclaredAccessibility != Accessibility.Public || p.IsStatic || p.IsIndexer)
+      return false;
+
+    // Read() uses an object initializer, so the setter must be public (or init)
+    if (p.SetMethod is not { DeclaredAccessibility: Accessibility.Public })
+      return false;
+
+    var (core, _) = Unwrap(p.Type);
+
+    if (core.TypeKind == TypeKind.Enum)
+      return true;
+
+    return core.SpecialType is
+      SpecialType.System_Boolean or
+      SpecialType.System_String or
+      SpecialType.System_Int32 or
+      SpecialType.System_Int64 or
+      SpecialType.System_Double or
+      SpecialType.System_Decimal or
+      SpecialType.System_DateTime;
+  }
+
 }
