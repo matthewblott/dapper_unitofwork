@@ -6,6 +6,8 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace generators;
 
+// update sqlite_sequence set seq = 8 where name = 'Categories';
+
 [Generator]
 public sealed class EntityGenerator : IIncrementalGenerator
 {

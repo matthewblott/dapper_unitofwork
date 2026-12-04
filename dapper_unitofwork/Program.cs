@@ -6,7 +6,7 @@ var databasePath = Path.Combine(
   // AppContext.BaseDirectory,
   Directory.GetCurrentDirectory(),
   "storage",
-  "northwind.sqlite"
+  "northwind.sqlite3"
 );
 
 Console.Write(databasePath);
@@ -63,3 +63,5 @@ Console.WriteLine($"Category {categoryId} updated successfully");
 work.CategoryRepository.Remove(categoryId);
 work.Commit();
 Console.WriteLine($"Category {categoryId} deleted successfully");
+
+Utilities.Reset(connectionString);
