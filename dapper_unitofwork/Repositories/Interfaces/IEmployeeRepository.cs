@@ -1,9 +1,8 @@
-namespace dapper_unitofwork.Repositories.Interfaces
-{
-  using Entities;
+namespace dapper_unitofwork.Repositories.Interfaces;
 
-  public interface IEmployeeRepository : IRepositoryBase<Employee>
-  {
-    
-  }
+using Entities;
+
+public interface IEmployeeRepository : IRepositoryBase<Employee>
+{
+  
 }

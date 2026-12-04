@@ -6,16 +6,16 @@ using System.Collections.Generic;
 [Entity]
 public partial class Order
 {
-  // public ICollection<OrderDetail> OrderDetails { get; private set; }
-  // 
-  // public Customer Customer { get; set; }
-  // public Employee Employee { get; set; }
-  // public Shipper Shipper { get; set; }
-  // 
-  // public Order()
-  // {
-  //   OrderDetails = new HashSet<OrderDetail>();
-  // }
+  public ICollection<OrderDetail> OrderDetails { get; private set; }
+
+  public Customer Customer { get; set; }
+  public Employee Employee { get; set; }
+  public Shipper Shipper { get; set; }
+
+  public Order()
+  {
+    OrderDetails = new HashSet<OrderDetail>();
+  }
 
   public int OrderId { get; set; }
   public string CustomerId { get; set; }

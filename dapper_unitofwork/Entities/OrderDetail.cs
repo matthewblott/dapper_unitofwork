@@ -1,6 +1,7 @@
 namespace dapper_unitofwork.Entities;
 
-public class OrderDetail
+[Entity]
+public partial class OrderDetail
 {
   public Order Order { get; set; }
   public Product Product { get; set; }

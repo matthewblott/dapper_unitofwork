@@ -9,15 +9,14 @@ internal static class Program
   private static void Main(string[] args)
   {
     RunCustomerCrudExample();
-    // RunCategoryCrudExample();
+    RunCategoryCrudExample();
   }
+
+  const string connectionString = "DataSource=/Users/Matt/Development/dapper_unitofwork/db/northwind.sqlite";
 
   private static void RunCustomerCrudExample()
   {
     static string GetRandomText() => Guid.NewGuid().ToString().Substring(0, 5).ToUpper();
-    
-    // var connectionString = Utilities.GetDatabaseConnectionString();
-    var connectionString =  "DataSource=/Users/Matt/Development/dapper_unitofwork/db/northwind.sqlite";
 
     using var work = new UnitOfWork(new SQLiteConnection(connectionString));
 
@@ -50,9 +49,6 @@ internal static class Program
   private static void RunCategoryCrudExample()
   {
     static string GetRandomText() => Guid.NewGuid().ToString().Substring(0, 5).ToUpper();
-    
-    // var connectionString = Utilities.GetDatabaseConnectionString();
-    var connectionString =  "DataSource=/Users/Matt/Development/dapper_unitofwork/db/northwind.sqlite";
 
     using var work = new UnitOfWork(new SQLiteConnection(connectionString));
   
@@ -75,10 +71,9 @@ internal static class Program
     Console.WriteLine($"Category {id} updated successfully");
 
     // Delete
-    // work.CategoryRepository.Remove(id);
-    // work.Commit();
-    // Console.WriteLine($"Category {id} deleted successfully");
-    
+    work.CategoryRepository.Remove(id);
+    work.Commit();
+    Console.WriteLine($"Category {id} deleted successfully");
   }
   
 }

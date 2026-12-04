@@ -1,9 +1,8 @@
-namespace dapper_unitofwork.Repositories.Interfaces
-{
-  using Entities;
+namespace dapper_unitofwork.Repositories.Interfaces;
 
-  public interface IOrderRepository : IRepositoryBase<Order>
-  {
-    
-  }
+using Entities;
+
+public interface IOrderRepository : IRepositoryBase<Order>
+{
+  
 }

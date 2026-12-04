@@ -1,9 +1,8 @@
-namespace dapper_unitofwork.Repositories.Interfaces
-{
-  using Entities;
+namespace dapper_unitofwork.Repositories.Interfaces;
 
-  public interface IProductRepository : IRepositoryBase<Product>
-  {
-    
-  }
+using Entities;
+
+public interface IProductRepository : IRepositoryBase<Product>
+{
+  
 }

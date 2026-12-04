@@ -4,7 +4,7 @@ using System.Data;
 using Entities;
 using Interfaces;
 
-public class CustomerRepository : RepositoryBase<Customer>, ICustomerRepository
+public class CustomerRepository(IDbTransaction transaction) :
+  RepositoryBase<Customer>(transaction), ICustomerRepository
 {
-  public CustomerRepository(IDbTransaction transaction) : base(transaction) { }
 }

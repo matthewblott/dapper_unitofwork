@@ -4,7 +4,7 @@ using System.Data;
 using Entities;
 using Interfaces;
 
-public class CategoryRepository : RepositoryBase<Category>, ICategoryRepository
+public class CategoryRepository(IDbTransaction transaction) :
+  RepositoryBase<Category>(transaction), ICategoryRepository
 {
-  public CategoryRepository(IDbTransaction transaction) : base(transaction) { }
 }

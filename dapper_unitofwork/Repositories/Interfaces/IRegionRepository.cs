@@ -1,9 +1,8 @@
-namespace dapper_unitofwork.Repositories.Interfaces
-{
-  using Entities;
+namespace dapper_unitofwork.Repositories.Interfaces;
 
-  public interface IRegionRepository : IRepositoryBase<Region>
-  {
-    
-  }
+using Entities;
+
+public interface IRegionRepository : IRepositoryBase<Region>
+{
+  
 }

@@ -1,12 +1,12 @@
-namespace dapper_unitofwork.Entities
+namespace dapper_unitofwork.Entities;
+
+[Entity]
+public class EmployeeTerritory
 {
-  public class EmployeeTerritory
-  {
-    public int EmployeeId { get; set; }
-    public string TerritoryId { get; set; }
+  public int EmployeeId { get; set; }
+  public string TerritoryId { get; set; }
 
-    public Employee Employee { get; set; }
-    public Territory Territory { get; set; }
+  public Employee Employee { get; set; }
+  public Territory Territory { get; set; }
 
-  }
 }

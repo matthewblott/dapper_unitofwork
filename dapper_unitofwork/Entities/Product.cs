@@ -2,7 +2,8 @@ namespace dapper_unitofwork.Entities;
 
 using System.Collections.Generic;
 
-public sealed class Product
+[Entity]
+public partial class Product
 {
   public ICollection<OrderDetail> OrderDetails { get; private set; }
   

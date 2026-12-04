@@ -5,8 +5,8 @@ using System.Collections.Generic;
 [Entity]
 public partial class Customer
 {
-  // public ICollection<Order> Orders { get; private set; }
-  // public Customer() => Orders = new HashSet<Order>();
+  public ICollection<Order> Orders { get; private set; }
+  public Customer() => Orders = new HashSet<Order>();
 
   public string CustomerId { get; set; }
   public string CompanyName { get; set; }

@@ -1,9 +1,8 @@
-namespace dapper_unitofwork.Repositories.Interfaces
-{
-  using Entities;
+namespace dapper_unitofwork.Repositories.Interfaces;
 
-  public interface IShipperRepository : IRepositoryBase<Shipper>
-  {
-    
-  }
+using Entities;
+
+public interface IShipperRepository : IRepositoryBase<Shipper>
+{
+  
 }
