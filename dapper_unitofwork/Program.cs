@@ -9,8 +9,6 @@ var databasePath = Path.Combine(
   "northwind.sqlite3"
 );
 
-Console.Write(databasePath);
-
 var connectionString = $"Data Source={databasePath}";
 
 static string GetRandomText() => Guid.NewGuid().ToString().Substring(0, 5).ToUpper();
@@ -63,5 +61,7 @@ Console.WriteLine($"Category {categoryId} updated successfully");
 work.CategoryRepository.Remove(categoryId);
 work.Commit();
 Console.WriteLine($"Category {categoryId} deleted successfully");
+
+work.Dispose();
 
 Utilities.Reset(connectionString);
