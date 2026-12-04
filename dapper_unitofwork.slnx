@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="dapper_unitofwork/dapper_unitofwork.csproj" />
+  <Project Path="generators/generators.csproj" />
+</Solution>

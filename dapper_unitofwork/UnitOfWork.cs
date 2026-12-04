@@ -10,7 +10,7 @@
     private IDbConnection _connection;
     private IDbTransaction _transaction;
     private ICategoryRepository _categoryRepository;
-    // private ICustomerRepository _customerRepository;
+    private ICustomerRepository _customerRepository;
     // private IEmployeeRepository _employeeRepository;
     // private IOrderRepository _orderRepository;
     // private IProductRepository _productRepository;
@@ -29,7 +29,7 @@
     }
 
     public ICategoryRepository CategoryRepository => _categoryRepository ??= new CategoryRepository(_transaction);
-    // public ICustomerRepository CustomerRepository => _customerRepository ??= new CustomerRepository(_transaction);
+    public ICustomerRepository CustomerRepository => _customerRepository ??= new CustomerRepository(_transaction);
     // public IEmployeeRepository EmployeeRepository  => _employeeRepository ??= new EmployeeRepository(_transaction);
     // public IOrderRepository OrderRepository => _orderRepository ??= new OrderRepository(_transaction);
     // public IProductRepository ProductRepository => _productRepository ??= new ProductRepository(_transaction);
@@ -61,7 +61,7 @@
     private void ResetRepositories()
     {
       _categoryRepository = null;
-      // _customerRepository = null;
+      _customerRepository = null;
       // _employeeRepository = null;
       // _orderRepository = null;
       // _productRepository = null;

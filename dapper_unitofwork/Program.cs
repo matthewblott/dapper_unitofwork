@@ -8,43 +8,44 @@ internal static class Program
 {
   private static void Main(string[] args)
   {
-    // RunCustomerCrudExample();
-    RunCategoryCrudExample();
+    RunCustomerCrudExample();
+    // RunCategoryCrudExample();
   }
 
-  // private static void RunCustomerCrudExample()
-  // {
-  //   static string GetRandomText() => Guid.NewGuid().ToString().Substring(0, 5).ToUpper();
-  //   
-  //   var connectionString = Utilities.GetDatabaseConnectionString();
-  //
-  //   using var work = new UnitOfWork(new SQLiteConnection(connectionString));
-  //
-  //   var id = GetRandomText();
-  //   
-  //   // Add
-  //   var entity = new Customer {
-  //     CustomerId = id,
-  //     CompanyName = GetRandomText(),
-  //     ContactName = GetRandomText(),
-  //   };
-  //   work.CustomerRepository.Add(entity);
-  //   work.Commit();
-  //   Console.WriteLine($"Customer {id} added successfully");
-  //
-  //   // Update
-  //   entity.CompanyName = GetRandomText();
-  //   entity.ContactName = GetRandomText();
-  //   work.CustomerRepository.Update(entity);
-  //   work.Commit();
-  //   Console.WriteLine($"Customer {id} updated successfully");
-  //
-  //   // Delete
-  //   work.CustomerRepository.Remove(id);
-  //   work.Commit();
-  //   Console.WriteLine($"Customer {id} deleted successfully");
-  //
-  // }
+  private static void RunCustomerCrudExample()
+  {
+    static string GetRandomText() => Guid.NewGuid().ToString().Substring(0, 5).ToUpper();
+    
+    // var connectionString = Utilities.GetDatabaseConnectionString();
+    var connectionString =  "DataSource=/Users/Matt/Development/dapper_unitofwork/db/northwind.sqlite";
+
+    using var work = new UnitOfWork(new SQLiteConnection(connectionString));
+
+    var id = GetRandomText();
+    
+    // Add
+    var entity = new Customer {
+      CustomerId = id,
+      CompanyName = GetRandomText(),
+      ContactName = GetRandomText(),
+    };
+    work.CustomerRepository.Add(entity);
+    work.Commit();
+    Console.WriteLine($"Customer {id} added successfully");
+
+    // Update
+    entity.CompanyName = GetRandomText();
+    entity.ContactName = GetRandomText();
+    work.CustomerRepository.Update(entity);
+    work.Commit();
+    Console.WriteLine($"Customer {id} updated successfully");
+
+    // Delete
+    work.CustomerRepository.Remove(id);
+    work.Commit();
+    Console.WriteLine($"Customer {id} deleted successfully");
+
+  }
 
   private static void RunCategoryCrudExample()
   {

@@ -7,7 +7,7 @@ namespace dapper_unitofwork
   public interface IUnitOfWork : IDisposable
   {
     ICategoryRepository CategoryRepository { get; }
-    // ICustomerRepository CustomerRepository { get; }
+    ICustomerRepository CustomerRepository { get; }
     // IEmployeeRepository EmployeeRepository { get; }
     // IOrderRepository OrderRepository { get; }
     // IProductRepository ProductRepository { get; }
