@@ -15,4 +15,5 @@ public interface IUnitOfWork : IDisposable
   ITerritoryRepository TerritoryRepository { get; }
   
   void Commit();
+  Task CommitAsync(CancellationToken cancellationToken = default);
 }

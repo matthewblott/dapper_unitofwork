@@ -1,14 +1,14 @@
 ﻿namespace dapper_unitofwork;
 
 using System;
-using System.Data;
+using System.Data.Common;
 using Repositories.Implementations;
 using Repositories.Interfaces;
 
 public class UnitOfWork : IUnitOfWork
 {
-  private IDbConnection _connection;
-  private IDbTransaction _transaction;
+  private DbConnection _connection;
+  private DbTransaction _transaction;
   private ICategoryRepository _categoryRepository;
   private ICustomerRepository _customerRepository;
   private IEmployeeRepository _employeeRepository;
@@ -21,7 +21,7 @@ public class UnitOfWork : IUnitOfWork
   
   private bool _disposed;
 
-  public UnitOfWork(IDbConnection connection)
+  public UnitOfWork(DbConnection connection)
   {
     _connection = connection;
     _connection.Open();
@@ -56,6 +56,39 @@ public class UnitOfWork : IUnitOfWork
       ResetRepositories();
     }
 
+  }
+
+  public async Task CommitAsync(CancellationToken cancellationToken = default)
+  {
+    try
+    {
+      if (_transaction is DbTransaction dbTransaction)
+        await dbTransaction.CommitAsync(cancellationToken);
+      else
+        _transaction.Commit();
+    }
+    catch
+    {
+      if (_transaction is DbTransaction dbTransaction)
+        await dbTransaction.RollbackAsync(cancellationToken);
+      else
+        _transaction.Rollback();
+
+      throw;
+    }
+    finally
+    {
+      if (_transaction is IAsyncDisposable asyncDisposableTx)
+        await asyncDisposableTx.DisposeAsync();
+      else
+        _transaction?.Dispose();
+
+      _transaction = _connection is DbConnection dbConnection
+        ? await dbConnection.BeginTransactionAsync(cancellationToken)
+        : _connection.BeginTransaction();
+
+      ResetRepositories();
+    }
   }
 
   private void ResetRepositories()

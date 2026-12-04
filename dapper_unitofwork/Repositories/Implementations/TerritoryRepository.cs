@@ -1,10 +1,10 @@
 namespace dapper_unitofwork.Repositories.Implementations;
 
-using System.Data;
+using System.Data.Common;
 using Entities;
 using Interfaces;
 
-public class TerritoryRepository(IDbTransaction transaction) :
+public class TerritoryRepository(DbTransaction transaction) :
   RepositoryBase<Territory>(transaction), ITerritoryRepository
 {
 }
