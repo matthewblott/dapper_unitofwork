@@ -1,36 +1,34 @@
-namespace dapper_unitofwork.Entities
+namespace dapper_unitofwork.Entities;
+
+using System;
+using System.Collections.Generic;
+
+public class Order
 {
-  using System;
-  using System.Collections.Generic;
+  public ICollection<OrderDetail> OrderDetails { get; private set; }
   
-  public class Order
+  public Customer Customer { get; set; }
+  public Employee Employee { get; set; }
+  public Shipper Shipper { get; set; }
+  
+  public Order()
   {
-    public ICollection<OrderDetail> OrderDetails { get; private set; }
-    
-    public Customer Customer { get; set; }
-    public Employee Employee { get; set; }
-    public Shipper Shipper { get; set; }
-    
-    public Order()
-    {
-      OrderDetails = new HashSet<OrderDetail>();
-    }
-
-    public int OrderId { get; set; }
-    public string CustomerId { get; set; }
-    public int? EmployeeId { get; set; }
-    public DateTime? OrderDate { get; set; }
-    public DateTime? RequiredDate { get; set; }
-    public DateTime? ShippedDate { get; set; }
-    public int? ShipVia { get; set; }
-    public decimal? Freight { get; set; }
-    public string ShipName { get; set; }
-    public string ShipAddress { get; set; }
-    public string ShipCity { get; set; }
-    public string ShipRegion { get; set; }
-    public string ShipPostalCode { get; set; }
-    public string ShipCountry { get; set; }
-
+    OrderDetails = new HashSet<OrderDetail>();
   }
+
+  public int OrderId { get; set; }
+  public string CustomerId { get; set; }
+  public int? EmployeeId { get; set; }
+  public DateTime? OrderDate { get; set; }
+  public DateTime? RequiredDate { get; set; }
+  public DateTime? ShippedDate { get; set; }
+  public int? ShipVia { get; set; }
+  public decimal? Freight { get; set; }
+  public string ShipName { get; set; }
+  public string ShipAddress { get; set; }
+  public string ShipCity { get; set; }
+  public string ShipRegion { get; set; }
+  public string ShipPostalCode { get; set; }
+  public string ShipCountry { get; set; }
 
 }
