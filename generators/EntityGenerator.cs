@@ -119,7 +119,6 @@ public sealed class EntityGenerator : IIncrementalGenerator
         SpecialType.System_DateTime => $"r.GetDateTime({i})",
         _ => throw new NotSupportedException(core.ToDisplayString()) // report a diagnostic instead
       };
-    // return nullable ? $"r.IsDBNull({i}) ? null : {expr}" : expr;
     return nullable || core.IsReferenceType
         ? $"r.IsDBNull({i}) ? null : {expr}"
         : expr;
