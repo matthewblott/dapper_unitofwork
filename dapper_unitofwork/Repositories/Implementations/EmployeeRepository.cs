@@ -1,12 +1,10 @@
-namespace dapper_unitofwork.Repositories.Implementations
+namespace dapper_unitofwork.Repositories.Implementations;
+
+using System.Data;
+using Entities;
+using Interfaces;
+
+public class EmployeeRepository(IDbTransaction transaction) :
+  RepositoryBase<Employee>(transaction), IEmployeeRepository
 {
-  using System.Data;
-  using Entities;
-  using Interfaces;
-
-  public class EmployeeRepository : RepositoryBase<Employee>, IEmployeeRepository
-  {
-    public EmployeeRepository(IDbTransaction transaction) : base(transaction) { }
-  }
-
 }

@@ -1,13 +1,10 @@
-namespace dapper_unitofwork.Repositories.Implementations
+namespace dapper_unitofwork.Repositories.Implementations;
+
+using System.Data;
+using Entities;
+using Interfaces;
+
+public class CustomerRepository(IDbTransaction transaction) :
+  RepositoryBase<Customer>(transaction), ICustomerRepository
 {
-  using System.Data;
-  using Entities;
-  using Interfaces;
-
-  public class CustomerRepository : RepositoryBase<Customer>, ICustomerRepository
-  {
-    public CustomerRepository(IDbTransaction transaction) : base(transaction) { }
-
-  }
-  
 }
