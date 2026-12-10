@@ -15,6 +15,10 @@ static string GetRandomText() => Guid.NewGuid().ToString().Substring(0, 5).ToUpp
 
 using var work = new UnitOfWork(new SQLiteConnection(connectionString));
 
+// ======================================================================================
+// Customer examples
+// ======================================================================================
+
 var customerId = GetRandomText();
 
 // Add
@@ -38,6 +42,26 @@ Console.WriteLine($"Customer {customerId} updated successfully");
 work.CustomerRepository.Remove(customerId);
 work.Commit();
 Console.WriteLine($"Customer {customerId} deleted successfully");
+
+// Custom queries
+var countryName = "Germany";
+var summaries = work.CustomerRepository.GetSummaries(countryName);
+
+foreach(var summary in summaries)
+{
+  Console.WriteLine($"{summary.CompanyName} has {summary.OrderCount} orders.");
+}
+
+var customers = work.CustomerRepository.GetByCountry(countryName);
+
+foreach(var customer in customers)
+{
+  Console.WriteLine($"{customer.CompanyName} is in {countryName}.");
+}
+
+// ======================================================================================
+// Category examples
+// ======================================================================================
 
 var category = new Category
 {

@@ -115,7 +115,7 @@ public sealed class EntityGenerator : IIncrementalGenerator
         SpecialType.System_Int32 => $"r.GetInt32({i})",
         SpecialType.System_Int64 => $"r.GetInt64({i})",
         SpecialType.System_Boolean => $"r.GetBoolean({i})",
-        SpecialType.System_String => $"r.GetString({i})",
+        SpecialType.System_String => $"r.GetValue({i}).ToString()",
         SpecialType.System_Double => $"r.GetDouble({i})",
         SpecialType.System_Decimal => $"r.GetDecimal({i})",
         SpecialType.System_DateTime => $"r.GetDateTime({i})",
