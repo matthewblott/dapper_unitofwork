@@ -1,6 +1,11 @@
 ﻿namespace dapper_unitofwork;
 
+<<<<<<< HEAD
 using dapper_unitofwork.Repositories.Interfaces;
+||||||| 4237ee7
+=======
+using Repositories.Interfaces;
+>>>>>>> aot-generator
 
 public interface IUnitOfWork : IDisposable
 {

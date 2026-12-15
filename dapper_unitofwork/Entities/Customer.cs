@@ -2,6 +2,11 @@ namespace dapper_unitofwork.Entities;
 
 using System.Collections.Generic;
 
+<<<<<<< HEAD
+||||||| 4237ee7
+=======
+[Entity]
+>>>>>>> aot-generator
 public partial class Customer
 {
   public ICollection<Order> Orders { get; private set; }
