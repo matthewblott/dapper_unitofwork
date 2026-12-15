@@ -14,6 +14,45 @@ public abstract class RepositoryBase<T>(IDbTransaction transaction) where T : cl
   private static readonly string SelectSql =
     $"select {string.Join(",", T.Columns)} from {T.TableName}";
 
+  public TResult? Scalar<TResult>(string sql, Action<IDbCommand>? bind = null)
+  {
+    using var cmd = Cmd(sql);
+    bind?.Invoke(cmd);
+    var value = cmd.ExecuteScalar();
+    return value is null or DBNull
+        ? default
+        : (TResult)Convert.ChangeType(value, typeof(TResult));
+  }
+
+  public PagedResult<T> Page(
+    int pageNumber, int pageSize, string? orderBy = null, bool descending = false)
+  {
+    ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(pageNumber, 1, nameof(pageNumber));
+    ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(pageSize, 1, nameof(pageSize));
+
+    // Only ever order by a known column. Match against T.Columns and use the
+    // canonical name, so user input never reaches the SQL text.
+    var column = orderBy is null
+      ? T.IdColumn
+      : T.Columns.FirstOrDefault(c => string.Equals(c, orderBy, StringComparison.OrdinalIgnoreCase))
+        ?? throw new ArgumentException($"Unknown column '{orderBy}'.", nameof(orderBy));
+
+    var direction = descending ? "desc" : "asc";
+
+    var items = Query(
+      $"{SelectSql} order by {column} {direction} limit @take offset @skip",
+      T.Read,
+      cmd =>
+      {
+        cmd.AddParam("@take", pageSize);
+        cmd.AddParam("@skip", (pageNumber - 1) * pageSize);
+      });
+
+    var total = Scalar<long>($"select count(*) from {T.TableName}");
+
+    return new PagedResult<T>(items.ToList(), pageNumber, pageSize, total);
+  }
+
   private static readonly string InsertSql =
     $"insert into {T.TableName} ({string.Join(",", T.InsertColumns)}) " +
     $"values ({string.Join(",", T.InsertColumns.Select(c => "@" + c))}); select last_insert_rowid();";
@@ -22,7 +61,7 @@ public abstract class RepositoryBase<T>(IDbTransaction transaction) where T : cl
     $"update {T.TableName} set {string.Join(",", T.UpdateColumns.Select(c => $"{c}=@{c}"))} " +
     $"where {T.IdColumn}=@id";
 
-    private IDbCommand Cmd(string sql)
+  private IDbCommand Cmd(string sql)
   {
     var cmd = Connection.CreateCommand();
     cmd.Transaction = Transaction;

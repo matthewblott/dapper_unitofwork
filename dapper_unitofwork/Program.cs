@@ -59,6 +59,15 @@ foreach(var customer in customers)
   Console.WriteLine($"{customer.CompanyName} is in {countryName}.");
 }
 
+// Paging
+var page = work.CustomerRepository.Page(pageNumber: 3, pageSize: 20, orderBy: nameof(Customer.CompanyName));
+
+foreach (var customer in page.Items)
+{
+  Console.WriteLine($"{customer.CompanyName} is in {countryName}.");
+}
+Console.WriteLine($"Page {page.PageNumber} of {page.TotalPages} ({page.TotalCount} rows)");
+
 // ======================================================================================
 // Category examples
 // ======================================================================================

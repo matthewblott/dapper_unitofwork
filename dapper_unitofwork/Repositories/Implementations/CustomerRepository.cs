@@ -29,7 +29,7 @@ public class CustomerRepository(IDbTransaction transaction) :
         CompanyName = r.GetString(1),
         OrderCount = r.GetInt64(2),
       },
-      cmd => cmd.AddParam("@country", country));
+     cmd => cmd.AddParam("@country", country));
 
   public IEnumerable<Customer> GetByCountry(string country) =>
     Query(
