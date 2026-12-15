@@ -7,9 +7,6 @@ using Interfaces;
 public class CustomerRepository(IDbTransaction transaction) :
   RepositoryBase<Customer>(transaction), ICustomerRepository
 {
-<<<<<<< HEAD
-||||||| 4237ee7
-=======
   public IEnumerable<CustomerSummary> GetSummaries(string country) =>
     Query(
       """
@@ -40,5 +37,4 @@ public class CustomerRepository(IDbTransaction transaction) :
       Customer.Read,
       cmd => cmd.AddParam("@country", country));
 
->>>>>>> aot-generator
 }

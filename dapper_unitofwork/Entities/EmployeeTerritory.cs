@@ -1,10 +1,6 @@
 namespace dapper_unitofwork.Entities;
 
-<<<<<<< HEAD
-||||||| 4237ee7
-=======
 [Entity]
->>>>>>> aot-generator
 public class EmployeeTerritory
 {
   public int EmployeeId { get; set; }

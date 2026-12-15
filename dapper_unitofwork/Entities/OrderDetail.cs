@@ -1,10 +1,6 @@
 namespace dapper_unitofwork.Entities;
 
-<<<<<<< HEAD
-||||||| 4237ee7
-=======
 [Entity]
->>>>>>> aot-generator
 public partial class OrderDetail
 {
   public Order Order { get; set; }

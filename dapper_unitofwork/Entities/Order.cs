@@ -3,11 +3,7 @@ namespace dapper_unitofwork.Entities;
 using System;
 using System.Collections.Generic;
 
-<<<<<<< HEAD
-||||||| 4237ee7
-=======
 [Entity]
->>>>>>> aot-generator
 public partial class Order
 {
   public ICollection<OrderDetail> OrderDetails { get; private set; }

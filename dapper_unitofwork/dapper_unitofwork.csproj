@@ -1,19 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
-<<<<<<< HEAD
-  <PropertyGroup>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <OutputType>Exe</OutputType>
-    <TargetFramework>net11.0</TargetFramework>
-    <PublishAot>false</PublishAot>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="Dapper" Version="2.1.100" />
-    <PackageReference Include="Dapper.Extensions.SQLite" Version="5.6.0" />
-    <PackageReference Include="Humanizer" Version="3.0.10" />
-  </ItemGroup>
-||||||| 4237ee7
-=======
 
   <PropertyGroup>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -41,5 +26,4 @@
     />
   </ItemGroup>
 
->>>>>>> aot-generator
 </Project>
