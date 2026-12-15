@@ -27,8 +27,8 @@ public abstract class RepositoryBase<T>(IDbTransaction transaction) where T : cl
   public PagedResult<T> Page(
     int pageNumber, int pageSize, string? orderBy = null, bool descending = false)
   {
-    ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(pageNumber, 1, nameof(pageNumber));
-    ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(pageSize, 1, nameof(pageSize));
+    ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(pageNumber, 0, nameof(pageNumber));
+    ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(pageSize, 0, nameof(pageSize));
 
     // Only ever order by a known column. Match against T.Columns and use the
     // canonical name, so user input never reaches the SQL text.
